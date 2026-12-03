@@ -1,5 +1,4 @@
 import joblib
-import numpy as np
 
 model = joblib.load("model.joblib")
 
@@ -39,7 +38,20 @@ def main():
             print(f"✅ 목표요금 이하로 사용 가능한 최대 전력량: {low:.1f} kWh")
 
         elif select == "3":
-            pass
+            print("\n---기능3: 가정 전력 사용 효율 평가---")
+            avg_temp = float(input("월 평균 실내온도 입력: "))
+            family = int(input("가구 구성원 수 입력: "))
+            real_kwh = float(input("실제 전력 사용량(kWh): "))
+            real_bill = float(input("실제 전기요금(원): "))
+
+            pred_data = [[avg_temp, family, real_kwh]]
+            pred_bill = model.predict(pred_data)[0]
+
+            if real_bill <= pred_bill:
+                grade = "효율 좋음"
+            else:
+                grade = "효율 나쁨"
+            print(f"✅ 예측 요금: {pred_bill:.0f} 원, 실제 요금: {real_bill:.0f} 원, 평가: {grade}")
 
         elif select == "0":
             print("프로그램을 종료합니다.")
